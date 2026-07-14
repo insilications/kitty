@@ -3117,7 +3117,21 @@ class Window:
         text = self.as_text(as_ansi=True, add_history=True, add_wrap_markers=True, add_placements=with_images)
         data = self.pipe_data(text, has_wrap_markers=True)
         cursor_on_screen = self.screen.scrolled_by < self.screen.lines - self.screen.cursor.y
-        return boss.display_scrollback(self, data['text'], data['input_line_number'], report_cursor=cursor_on_screen, with_images=with_images)
+        selection = self.text_for_selection()
+        if selection:
+            sanitized = replace_c0_codes_except_nl_space_tab(selection)
+            pos = sanitized.find('\n')
+            if pos != -1:
+                sanitized = sanitized[:pos]
+            # btext = selection.encode()
+            # sanitized = replace_c0_codes_except_nl_space_tab(btext)
+            # pos = sanitized.find(b'\n')
+            # if pos != -1:
+            #     sanitized = sanitized[:pos]
+
+            return boss.my_display_scrollback(self, data['text'], data['input_line_number'], selection=sanitized, report_cursor=cursor_on_screen, with_images=with_images)
+
+        return boss.my_display_scrollback(self, data['text'], data['input_line_number'], report_cursor=cursor_on_screen, with_images=with_images)
 
     @ac(
         'sc',
