@@ -1721,7 +1721,6 @@ def build_static_kittens(
         e = go_experiments_env(os.environ.copy())
         e['GOARCH'] = 'amd64'
         e['GOAMD64'] = 'v3'
-        e['GOEXPERIMENT'] = 'simd'
         # https://github.com/kovidgoyal/kitty/issues/6051#issuecomment-1441369828
         e.pop('PWD', None)
         if for_platform:
